@@ -1,10 +1,5 @@
-type IconProps = {
-  className?: string
-  title?: string
-}
-
-/** グラス＋ゆらぎ — ランディング・ヘッダー用 */
-export function IconGlass({ className, title }: IconProps) {
+/** グラス — ランディング・ヘッダー用 */
+export function IconGlass({ className, title }) {
   return (
     <svg
       className={className}
@@ -49,7 +44,7 @@ export function IconGlass({ className, title }: IconProps) {
 }
 
 /** 吹き出し＋はてな — 質問画面 */
-export function IconQuestionBubble({ className, title }: IconProps) {
+export function IconQuestionBubble({ className, title }) {
   return (
     <svg
       className={className}
@@ -79,7 +74,7 @@ export function IconQuestionBubble({ className, title }: IconProps) {
 }
 
 /** メーター — 結果スコア */
-export function IconGauge({ className, title }: IconProps) {
+export function IconGauge({ className, title }) {
   return (
     <svg
       className={className}
@@ -109,7 +104,7 @@ export function IconGauge({ className, title }: IconProps) {
 }
 
 /** 棒グラフ — 内訳 */
-export function IconBars({ className, title }: IconProps) {
+export function IconBars({ className, title }) {
   return (
     <svg
       className={className}
@@ -144,7 +139,7 @@ export function IconBars({ className, title }: IconProps) {
 }
 
 /** 盾＋注意 — 酔い注意 */
-export function IconShieldAlert({ className, title }: IconProps) {
+export function IconShieldAlert({ className, title }) {
   return (
     <svg
       className={className}
@@ -173,7 +168,7 @@ export function IconShieldAlert({ className, title }: IconProps) {
 }
 
 /** カテゴリ小アイコン */
-export function IconBody({ className }: IconProps) {
+export function IconBody({ className }) {
   return (
     <svg
       className={className}
@@ -195,7 +190,7 @@ export function IconBody({ className }: IconProps) {
   )
 }
 
-export function IconBrain({ className }: IconProps) {
+export function IconBrain({ className }) {
   return (
     <svg
       className={className}
@@ -221,7 +216,7 @@ export function IconBrain({ className }: IconProps) {
   )
 }
 
-export function IconSpark({ className }: IconProps) {
+export function IconSpark({ className }) {
   return (
     <svg
       className={className}

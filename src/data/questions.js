@@ -1,21 +1,10 @@
-export type QuestionGroup = 'body' | 'cognition' | 'mood'
-
-export type Question = {
-  id: number
-  text: string
-  group: QuestionGroup
-}
-
-export const QUESTION_GROUPS: Record<
-  QuestionGroup,
-  { label: string; short: string }
-> = {
+export const QUESTION_GROUPS = {
   body: { label: '体のモヤつき', short: '体' },
   cognition: { label: '頭と目', short: '頭' },
   mood: { label: '気分・自制', short: '気分' },
 }
 
-export const QUESTIONS: Question[] = [
+export const QUESTIONS = [
   { id: 1, text: '顔とか体がホカホカする／だるい感じ、ある？', group: 'body' },
   { id: 2, text: 'ふらつくとか、立ちくらみする？', group: 'body' },
   { id: 3, text: '舌回んない、言い間違い増えた気がする？', group: 'cognition' },
@@ -36,4 +25,4 @@ export const CHOICE_LABELS = [
   'どっちも言える',
   'あるある',
   'ガッツリ',
-] as const
+]

@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import type { ComponentType } from 'react'
 import {
   IconBars,
   IconBody,
@@ -21,7 +20,6 @@ import {
   CHOICE_LABELS,
   QUESTIONS,
   QUESTION_GROUPS,
-  type QuestionGroup,
 } from './data/questions'
 import {
   groupAverages,
@@ -31,24 +29,19 @@ import {
 } from './lib/score'
 import './App.css'
 
-type Screen = 'landing' | 'quiz' | 'result'
+const GROUP_ORDER = ['body', 'cognition', 'mood']
 
-const GROUP_ORDER: QuestionGroup[] = ['body', 'cognition', 'mood']
-
-const GROUP_ICONS: Record<
-  QuestionGroup,
-  ComponentType<{ className?: string }>
-> = {
+const GROUP_ICONS = {
   body: IconBody,
   cognition: IconBrain,
   mood: IconSpark,
 }
 
 function App() {
-  const [screen, setScreen] = useState<Screen>('landing')
+  const [screen, setScreen] = useState('landing')
   const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState<(number | null)[]>(
-    () => Array.from({ length: QUESTIONS.length }, () => null),
+  const [answers, setAnswers] = useState(() =>
+    Array.from({ length: QUESTIONS.length }, () => null),
   )
 
   const current = QUESTIONS[index]
@@ -58,7 +51,7 @@ function App() {
     (index < QUESTIONS.length - 1 || answers.every((a) => a !== null))
 
   const result = useMemo(() => {
-    if (!answers.every((a): a is number => a !== null)) return null
+    if (!answers.every((a) => a !== null)) return null
     const score = heberekeScore(answers)
     const level = levelForScore(score)
     const avgs = groupAverages(answers)
@@ -75,7 +68,7 @@ function App() {
     setScreen('quiz')
   }
 
-  function selectChoice(value: number) {
+  function selectChoice(value) {
     setAnswers((prev) => {
       const next = [...prev]
       next[index] = value
@@ -86,7 +79,7 @@ function App() {
   function goNext() {
     if (index < QUESTIONS.length - 1) {
       setIndex((i) => i + 1)
-    } else if (answers.every((a): a is number => a !== null)) {
+    } else if (answers.every((a) => a !== null)) {
       setScreen('result')
     }
   }

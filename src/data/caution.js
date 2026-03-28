@@ -4,7 +4,7 @@ export const DRUNK_CAUTION_THRESHOLD = 5
 export const DRUNK_CAUTION_INTRO =
   'へべがそこそこ高めなので、酔ってる前提でひとつだけ思い出しておいてほしいことがあります。'
 
-export const DRUNK_CAUTION_ITEMS: string[] = [
+export const DRUNK_CAUTION_ITEMS = [
   '車はもちろん、自転車・電動キックボードもガチで危ないのでやめとこう。',
   '大事な連絡・契約・送金は「明日の自分」に任せるのが安全。',
   '無理に飲み足さず、水かお茶で一息いれよう。',

@@ -1,19 +1,9 @@
-import {
-  QUESTIONS,
-  type QuestionGroup,
-} from '../data/questions'
+import { QUESTIONS } from '../data/questions'
 
 const MAX_RAW = QUESTIONS.length * 4
 
-export type LevelBand = {
-  min: number
-  max: number
-  name: string
-  description: string
-}
-
 /** へべ 0〜10 の段階に対応 */
-export const LEVELS: LevelBand[] = [
+export const LEVELS = [
   {
     min: 0,
     max: 2,
@@ -40,25 +30,23 @@ export const LEVELS: LevelBand[] = [
   },
 ]
 
-export function rawTotal(answers: number[]): number {
+export function rawTotal(answers) {
   return answers.reduce((a, b) => a + b, 0)
 }
 
 /** へべ 0〜10。各回答は 0〜4 の整数。 */
-export function heberekeScore(answers: number[]): number {
+export function heberekeScore(answers) {
   const total = rawTotal(answers)
   return Math.round((total / MAX_RAW) * 10)
 }
 
-export function levelForScore(score: number): LevelBand {
+export function levelForScore(score) {
   const found = LEVELS.find((l) => score >= l.min && score <= l.max)
   return found ?? LEVELS[LEVELS.length - 1]
 }
 
-export function groupAverages(
-  answers: number[],
-): Record<QuestionGroup, number> {
-  const sums: Record<QuestionGroup, { sum: number; n: number }> = {
+export function groupAverages(answers) {
+  const sums = {
     body: { sum: 0, n: 0 },
     cognition: { sum: 0, n: 0 },
     mood: { sum: 0, n: 0 },
@@ -77,6 +65,6 @@ export function groupAverages(
 }
 
 /** グループ平均を 0〜10 へべに換算（表示用）。最大は各グループ内の最大点 = 4。 */
-export function groupHebe(avg: number): number {
+export function groupHebe(avg) {
   return Math.round((avg / 4) * 10)
 }
